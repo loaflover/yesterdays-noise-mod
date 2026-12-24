@@ -1,0 +1,9 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "io.github.loaflover.yesterdaysnoise.mixin",
+  "compatibilityLevel": "JAVA_17",
+  "refmap": "yesterdays_noise.refmap.json",
+  "mixins": ["PlayerListMixin", "ServerPlayerGameModeMixin", "ServerPlayerMixin"],
+  "injectors": { "defaultRequire": 1 }
+}
