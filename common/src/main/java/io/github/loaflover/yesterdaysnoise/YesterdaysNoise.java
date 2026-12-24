@@ -339,16 +339,19 @@ public final class YesterdaysNoise {
                 })));
     }
 
-    /** Plays the nearest remembered run right away, whatever the time or age. For testing and for videos. */
+    /** Plays the newest remembered run nearby right away, whatever the time. For testing and for videos. */
     private static int replayNow(CommandSourceStack source) {
         ServerLevel level = source.getLevel();
         memory.closeAll();
         Phrase best = null;
-        double bestDistance = HEARING * HEARING;
+        double bestDistance = 0;
         for (Deque<Phrase> q : memory.all()) {
             for (Phrase p : q) {
                 double d = source.getPosition().distanceToSqr(p.first().x(), p.first().y(), p.first().z());
-                if (d < bestDistance && p.dimension().equals(level.dimension().location().toString()) && !playing(p)) {
+                // One player's runs are in the order they were made. Between players of the same day, the nearest one wins.
+                boolean better = best == null || p.day() > best.day()
+                        || p.day() == best.day() && (p.owner().equals(best.owner()) || d < bestDistance);
+                if (better && d < HEARING * HEARING && p.dimension().equals(level.dimension().location().toString()) && !playing(p)) {
                     best = p;
                     bestDistance = d;
                 }

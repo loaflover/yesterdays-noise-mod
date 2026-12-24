@@ -1,3 +1,5 @@
 plugins { id 'net.neoforged.moddev' }
 apply from: rootProject.file('gradle/common.gradle')
 neoForge { version = neoforge_121 }
+// The shared mixin list names a refmap, which only the 1.20.1 versions have. Without this the game logs a warning.
+processResources { filesMatching('*.mixins.json') { filter { line -> line.contains('"refmap"') ? null : line } } }

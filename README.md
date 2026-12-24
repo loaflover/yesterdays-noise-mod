@@ -11,7 +11,7 @@ Very rarely, it plays something from weeks ago.
   nothing gets in and nothing is lost.
 - Install it on the server, or in your own game for single player. Players joining a server do not need it.
 - Settings: `config/yesterdays_noise.properties`.
-- For operators: `/yesterday replay` plays the nearest remembered run now, `/yesterday status` counts what is
+- For operators: `/yesterday replay` plays the newest remembered run near you now, `/yesterday status` counts what is
   remembered, `/yesterday clear` forgets everything.
 - Works in worlds and dimensions with a normal day and night, so not in the Nether or the End.
 - Safe to remove. Its memory is one file, `data/yesterdays_noise.bin`, in the world folder.
